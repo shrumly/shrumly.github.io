@@ -95,7 +95,8 @@ footer h3{font-size:inherit;font-weight:400;color:var(--soft);margin-bottom:4px}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .lk{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0;border:0;border-radius:6px;background:none;font-weight:600;text-decoration:none}
 .lk:hover{text-decoration:underline;text-underline-offset:4px}.lk .ti{font-size:20px}
-.end{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--edge);padding-top:8px;color:var(--soft)}
+#views{display:flex;align-items:center;gap:5px;margin-right:auto;font-variant-numeric:tabular-nums}#views[hidden]{display:none}
+.end{display:flex;gap:20px;justify-content:space-between;align-items:center;border-top:1px solid var(--edge);padding-top:8px;color:var(--soft)}
 /* Two states in one place: the old one blurs out while the new one sharpens */
 .swap{display:inline-grid;align-items:center}
 .swap>*{grid-area:1/1;transition:opacity .22s,filter .22s,transform .3s var(--ease)}
@@ -151,7 +152,7 @@ dialog::backdrop{background:oklch(.1 .01 107/.7)}
 <div><h3>Other</h3><ul><li><a class="lk" rel="me noopener" href="https://github.com/shrumly">GitHub</a></li><li><a class="lk" rel="me noopener" href="https://open.spotify.com/user/31cr6dkml2vl4ge3o23q43o6yxja">Spotify</a></li></ul></div>
 <div><h3>Site</h3><ul><li><button class="lk" type="button" id="gear"><i class="ti ti-settings" aria-hidden="true"></i>Settings</button></li></ul></div>
 </div>
-<div class="end"><span>© 2026 Sight</span><button class="lk" type="button" id="up">Back to top</button></div>
+<div class="end"><span>© 2026 Sight</span><span id="views" hidden><i class="ti ti-chart-bar" aria-hidden="true"></i><span></span></span><button class="lk" type="button" id="up">Back to top</button></div>
 </footer>
 <dialog id="panel" aria-labelledby="pt"><div class="dh"><h2 id="pt">Settings</h2><button class="lk" id="shut" type="button">Close</button></div>
 <label class="set">Animations<span class="box"><input type="checkbox" id="s-motion"><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l5 5L19.5 7"/></svg></span></label>
@@ -171,6 +172,9 @@ e.setProperty('--pic',`rgb(${rgb})`);e.setProperty('--picto',dark?'black':'white
 $('pfp').decode().then(tint,()=>{});
 // The description appears line by line
 document.querySelectorAll('.rv').forEach((e,i)=>e.style.setProperty('--n',i));
+// Profile views: one per browser, counted by Abacus. Stays hidden if the service is down
+if(location.hostname==='shrumly.github.io'){let seen=true;try{seen=!!localStorage.getItem('sight-seen')}catch{}
+fetch('https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/shrumly.github.io/views',{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():Promise.reject()).then(({value:n})=>{if(!Number.isFinite(n))return;try{localStorage.setItem('sight-seen','1')}catch{}$('views').lastElementChild.textContent=n.toLocaleString('en')+(n===1?' view':' views');$('views').hidden=false}).catch(()=>{})}
 // Time together, counted live
 const began=1791488323000,count=$('count'),days=document.createElement('b'),clock=document.createElement('span');count.append(days,clock);
 const tickUs=()=>{const s=Math.max(0,Math.floor((Date.now()-began)/1000)),d=Math.floor(s/86400),two=n=>String(n).padStart(2,'0');days.textContent=d+(d===1?' day':' days');clock.textContent=two(Math.floor(s/3600)%24)+':'+two(Math.floor(s/60)%60)+':'+two(s%60)};tickUs();setInterval(tickUs,1000);
