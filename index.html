@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="Sight, with his profile picture and icons for Discord, TikTok, Instagram, GitHub and Spotify">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#e4064c">
-<meta name="claude:search" content="A one-page personal website for Sight, also known as Shrumly. A big name block coloured to match the profile picture sits beside cards in each app's brand colours, which tilt under the mouse and link to Discord, TikTok, Instagram, GitHub and Spotify, above a wide blue Starbyted card marked coming soon, with a footer listing every link, a copy-link button and a settings panel for animations, text size and colour. Also called a link-in-bio page, link hub or personal portfolio.">
+<meta name="claude:search" content="A one-page personal website for Sight, also known as Shrumly. A big name block coloured to match the profile picture sits beside cards in each app's brand colours, which tilt under the mouse and link to Discord, TikTok, Instagram, GitHub and Spotify, above a wide blue card linking to the Starbyted website, with a footer listing every link, a copy-link button and a settings panel for animations, text size and colour. Also called a link-in-bio page, link hub or personal portfolio.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
@@ -66,12 +66,13 @@ h1{font-size:41cqi;font-weight:800;line-height:.95;letter-spacing:-.05em;margin-
 .links .ig{grid-area:ig;background:linear-gradient(135deg in oklab,#6a35b8,#b52d8e 38%,#dd2a5f 62%,#f58529 100%)}
 .who{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(16px,2vw,28px)}
 .pfp{display:block;width:clamp(150px,38cqi,250px);height:auto;border-radius:50%;box-shadow:0 0 0 4px var(--on)}
-/* Starbyted: white, cyan and electric blue from its logo. Not a link yet */
+/* Starbyted: white, cyan and electric blue from its logo */
 .sb{grid-column:1/-1;position:relative;overflow:hidden;border-radius:var(--in);display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(40px,6.2vw,100px);min-height:clamp(150px,17vw,230px);padding:clamp(14px,1.6vw,24px) clamp(18px,2.6vw,40px) clamp(14px,1.6vw,24px) clamp(14px,2.4vw,36px);color:#fff;background:linear-gradient(108deg,#fff 0 var(--cut),#00eaff var(--cut) calc(var(--cut) + 10px),#0b4dff calc(var(--cut) + 10px),#0726d9);--cut:clamp(146px,25vw,350px)}
 .sb::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--edge);pointer-events:none}
 .sb img{display:block;width:clamp(104px,17.5vw,240px);height:auto;flex:none}
 .sb h2{font-size:clamp(28px,5.4vw,84px);font-weight:800;font-stretch:80%;line-height:1;letter-spacing:-.03em}
-.sb p{margin-top:6px}.sb .soon{margin:0;font-size:clamp(20px,2.3vw,34px);font-weight:700;white-space:nowrap}
+.sb{text-decoration:none;transition:box-shadow .35s}.sb:hover{box-shadow:0 14px 34px oklch(0 0 0/.45)}.sb .ti{transition:transform .35s var(--ease)}.sb:hover .ti,.sb:focus-visible .ti{transform:translateX(6px)}
+.sb p{margin-top:6px}.sb .soon{margin:0;display:flex;align-items:center;gap:.35em;font-size:clamp(20px,2.3vw,34px);font-weight:700;white-space:nowrap}
 /* Large logo, printed into the block and fading out at its edge */
 .art{position:absolute;right:-.12em;bottom:-.14em;font-size:clamp(130px,15vw,230px);line-height:1;color:oklch(0 0 0/.42);mix-blend-mode:multiply;-webkit-mask:linear-gradient(315deg,#000 30%,transparent 82%);mask:linear-gradient(315deg,#000 30%,transparent 82%)}
 .sp .art,.ig .art{color:oklch(0 0 0/.3)}
@@ -142,14 +143,14 @@ dialog::backdrop{background:oklch(.1 .01 107/.7)}
 <a class="tt" rel="me noopener" href="https://tiktok.com/@cshrumly"><i class="ti ti-brand-tiktok art" aria-hidden="true"></i><b>TikTok</b><span class="at">@cshrumly</span><span class="go" aria-hidden="true"><span>Open</span><i class="ti ti-arrow-right"></i></span></a>
 <a class="ig" rel="me noopener" href="https://instagram.com/shrumly"><i class="ti ti-brand-instagram art" aria-hidden="true"></i><b>Instagram</b><span class="at">@shrumly</span><span class="go" aria-hidden="true"><span>Open</span><i class="ti ti-arrow-right"></i></span></a>
 </nav>
-<section class="sb"><img src="starbyted.png" width="652" height="566" alt=""><div><h2>Starbyted</h2><p>starbyted.com</p></div><p class="soon">Coming soon</p></section>
+<a class="sb" rel="me noopener" href="https://starbyted.citoapp.workers.dev/"><img src="starbyted.png" width="652" height="566" alt=""><div><h2>Starbyted</h2><p>Windows apps</p></div><p class="soon">Visit site<i class="ti ti-arrow-right" aria-hidden="true"></i></p></a>
 </main>
 <footer>
 <div class="cols">
 <div><h2>Contact</h2><div class="acts"><a class="btn main" rel="me noopener" href="https://discord.com/users/1054905341810331768">Message me on Discord</a>
 <button class="btn" type="button" id="copy" aria-label="Copy Discord link"><span class="swap" aria-hidden="true"><i class="ti ti-copy"></i><svg class="tick" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l5 5L19.5 7"/></svg></span><span class="swap txt" aria-hidden="true"><span>Copy link</span><span>Copied</span></span></button></div></div>
 <div><h3>Social</h3><ul><li><a class="lk" rel="me noopener" href="https://discord.com/users/1054905341810331768">Discord</a></li><li><a class="lk" rel="me noopener" href="https://tiktok.com/@cshrumly">TikTok</a></li><li><a class="lk" rel="me noopener" href="https://instagram.com/shrumly">Instagram</a></li></ul></div>
-<div><h3>Other</h3><ul><li><a class="lk" rel="me noopener" href="https://github.com/shrumly">GitHub</a></li><li><a class="lk" rel="me noopener" href="https://open.spotify.com/user/31cr6dkml2vl4ge3o23q43o6yxja">Spotify</a></li></ul></div>
+<div><h3>Other</h3><ul><li><a class="lk" rel="me noopener" href="https://github.com/shrumly">GitHub</a></li><li><a class="lk" rel="me noopener" href="https://open.spotify.com/user/31cr6dkml2vl4ge3o23q43o6yxja">Spotify</a></li><li><a class="lk" rel="me noopener" href="https://starbyted.citoapp.workers.dev/">Starbyted</a></li></ul></div>
 <div><h3>Site</h3><ul><li><button class="lk" type="button" id="gear"><i class="ti ti-settings" aria-hidden="true"></i>Settings</button></li></ul></div>
 </div>
 <div class="end"><span>© 2026 Sight</span><span id="views" hidden><i class="ti ti-chart-bar" aria-hidden="true"></i><span></span></span><button class="lk" type="button" id="up">Back to top</button></div>
