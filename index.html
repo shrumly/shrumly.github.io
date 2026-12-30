@@ -2,12 +2,14 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sight portfolio</title>
+<link rel="canonical" href="https://shrumly.starbyted.com/">
+<script>if(location.host=='shrumly.github.io')location.replace('https://shrumly.starbyted.com/'+location.search+location.hash)</script>
 <meta name="description" content="My socials, all in one place.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://shrumly.github.io/">
+<meta property="og:url" content="https://shrumly.starbyted.com/">
 <meta property="og:title" content="Sight">
 <meta property="og:description" content="My socials, all in one place.">
-<meta property="og:image" content="https://shrumly.github.io/preview.png">
+<meta property="og:image" content="https://shrumly.starbyted.com/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sight, with his profile picture and icons for Discord, TikTok, Instagram, GitHub and Spotify">
@@ -143,14 +145,14 @@ dialog::backdrop{background:oklch(.1 .01 107/.7)}
 <a class="tt" rel="me noopener" href="https://tiktok.com/@cshrumly"><i class="ti ti-brand-tiktok art" aria-hidden="true"></i><b>TikTok</b><span class="at">@cshrumly</span><span class="go" aria-hidden="true"><span>Open</span><i class="ti ti-arrow-right"></i></span></a>
 <a class="ig" rel="me noopener" href="https://instagram.com/shrumly"><i class="ti ti-brand-instagram art" aria-hidden="true"></i><b>Instagram</b><span class="at">@shrumly</span><span class="go" aria-hidden="true"><span>Open</span><i class="ti ti-arrow-right"></i></span></a>
 </nav>
-<a class="sb" rel="me noopener" href="https://starbyted.citoapp.workers.dev/"><img src="starbyted.png" width="652" height="566" alt=""><div><h2>Starbyted</h2><p>Windows apps</p></div><p class="soon">Visit site<i class="ti ti-arrow-right" aria-hidden="true"></i></p></a>
+<a class="sb" rel="me noopener" href="https://starbyted.com/"><img src="starbyted.png" width="652" height="566" alt=""><div><h2>Starbyted</h2><p>Windows apps</p></div><p class="soon">Visit site<i class="ti ti-arrow-right" aria-hidden="true"></i></p></a>
 </main>
 <footer>
 <div class="cols">
 <div><h2>Contact</h2><div class="acts"><a class="btn main" rel="me noopener" href="https://discord.com/users/1054905341810331768">Message me on Discord</a>
 <button class="btn" type="button" id="copy" aria-label="Copy Discord link"><span class="swap" aria-hidden="true"><i class="ti ti-copy"></i><svg class="tick" width="20" height="20" viewBox="0 0 24 24"><path d="M5 12.5l5 5L19.5 7"/></svg></span><span class="swap txt" aria-hidden="true"><span>Copy link</span><span>Copied</span></span></button></div></div>
 <div><h3>Social</h3><ul><li><a class="lk" rel="me noopener" href="https://discord.com/users/1054905341810331768">Discord</a></li><li><a class="lk" rel="me noopener" href="https://tiktok.com/@cshrumly">TikTok</a></li><li><a class="lk" rel="me noopener" href="https://instagram.com/shrumly">Instagram</a></li></ul></div>
-<div><h3>Other</h3><ul><li><a class="lk" rel="me noopener" href="https://github.com/shrumly">GitHub</a></li><li><a class="lk" rel="me noopener" href="https://open.spotify.com/user/31cr6dkml2vl4ge3o23q43o6yxja">Spotify</a></li><li><a class="lk" rel="me noopener" href="https://starbyted.citoapp.workers.dev/">Starbyted</a></li></ul></div>
+<div><h3>Other</h3><ul><li><a class="lk" rel="me noopener" href="https://github.com/shrumly">GitHub</a></li><li><a class="lk" rel="me noopener" href="https://open.spotify.com/user/31cr6dkml2vl4ge3o23q43o6yxja">Spotify</a></li><li><a class="lk" rel="me noopener" href="https://starbyted.com/">Starbyted</a></li></ul></div>
 <div><h3>Site</h3><ul><li><button class="lk" type="button" id="gear"><i class="ti ti-settings" aria-hidden="true"></i>Settings</button></li></ul></div>
 </div>
 <div class="end"><span>© 2026 Sight</span><span id="views" hidden><i class="ti ti-chart-bar" aria-hidden="true"></i><span></span></span><button class="lk" type="button" id="up">Back to top</button></div>
@@ -174,7 +176,7 @@ $('pfp').decode().then(tint,()=>{});
 // The description appears line by line
 document.querySelectorAll('.rv').forEach((e,i)=>e.style.setProperty('--n',i));
 // Profile views: one per browser, counted by Abacus. Stays hidden if the service is down
-if(location.hostname==='shrumly.github.io'){let seen=true;try{seen=!!localStorage.getItem('sight-seen')}catch{}
+if(location.hostname==='shrumly.starbyted.com'){let seen=true;try{seen=!!localStorage.getItem('sight-seen')}catch{}
 fetch('https://abacus.jasoncameron.dev/'+(seen?'get':'hit')+'/shrumly.github.io/views',{credentials:'omit',referrerPolicy:'no-referrer'}).then(r=>r.ok?r.json():Promise.reject()).then(({value:n})=>{if(!Number.isFinite(n))return;try{localStorage.setItem('sight-seen','1')}catch{}$('views').lastElementChild.textContent=n.toLocaleString('en')+(n===1?' view':' views');$('views').hidden=false}).catch(()=>{})}
 // Time together, counted live
 const began=1791488323000,count=$('count'),days=document.createElement('b'),clock=document.createElement('span');count.append(days,clock);
